@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Essay Outline - Homeschooling</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f1f8e9;
+        }
+        
+        .outline-container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2e7d32;
+            text-align: center;
+            border-bottom: 3px solid #4caf50;
+            padding-bottom: 10px;
+        }
+        
+        .section {
+            margin: 20px 0;
+            border-left: 4px solid #4caf50;
+            padding-left: 15px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            box-shadow: 0 4px 8px rgba(76,175,80,0.2);
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
+            padding: 12px 18px;
+            margin: -15px -15px 15px -15px;
+            border-radius: 0 10px 0 0;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+        
+        .section-header:hover {
+            background: linear-gradient(135deg, #388e3c, #4caf50);
+        }
+        
+        .toggle-icon {
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+        
+        .content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .content.hidden {
+            display: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .thesis {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 6px solid #2e7d32;
+            font-weight: bold;
+            color: #1b5e20;
+            margin: 10px 0;
+        }
+        
+        .reason {
+            margin: 15px 0;
+            padding: 14px;
+            background: #fff8e1;
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .sub-point {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #2196f3;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .detail {
+            margin: 6px 0;
+            padding: 8px 14px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ffeb3b 0%, #ffc107 100%);
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(255,193,7,0.3);
+        }
+        
+        .quotation {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+            font-style: italic;
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .quotation::before {
+            content: '"';
+            font-size: 3em;
+            color: #2196f3;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        
+        .personal-example {
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #e91e63;
+            margin: 10px 0;
+        }
+        
+        .recommendation {
+            background: linear-gradient(135deg, #d4edda, #b8dabd);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #28a745;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            margin: 20px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #8bc34a, #cddc39);
+            width: 0%;
+            transition: width 0.6s ease;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.3) 50%, transparent 60%);
+            animation: shine 2s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .section-counter {
+            font-size: 1.1em;
+            color: #2e7d32;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .stats {
+            background: #f3e5f5;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid #9c27b0;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="outline-container">
+        <h1>ESSAY OUTLINE: In Support of Homeschooling</h1>
+        <div class="section-counter">Progress: <span id="progress-text">0/5 sections expanded</span></div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        
+        <div class="section">
+            <div class="section-header" onclick="toggleSection('intro')">
+                I. Introduction
+                <span class="toggle-icon" id="intro-icon">▼</span>
+            </div>
+            <div class="content" id="intro-content">
+                <div class="sub-point">
+                    <strong>Context:</strong> Increasing number of parents choosing homeschooling in Australia, Canada, and the United States
+                </div>
+                <div class="sub-point">
+                    <strong>Opposing view:</strong> Students belong in classroom with experienced professionals and peers
+                </div>
+                <div class="thesis">
+                    <strong>Thesis:</strong> Although it may not be the best option for all students and all families, I am in favor of homeschooling for <span class="highlight">three reasons</span>: effective time use, independent learning opportunities, and social development.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection('reason1')">
+                II. Reason 1 — Effective Use of Time
+                <span class="toggle-icon" id="reason1-icon">▼</span>
+            </div>
+            <div class="content" id="reason1-content">
+                <div class="reason">
+                    <strong>A.</strong> Time efficiency comparison:
+                    <div class="stats">Traditional school: <span class="highlight">6-7 hours/day</span></div>
+                    <div class="stats">Homeschool: <span class="highlight">4-5 hours/day</span></div>
+                </div>
+                <div class="reason">
+                    <strong>B.</strong> Problems with large traditional classrooms:
+                    <div class="detail">Classes often have <span class="highlight">20+ students</span></div>
+                    <div class="detail">Teachers spend time on <span class="highlight">attention and discipline</span></div>
+                    <div class="detail">Different abilities and learning styles</div>
+                    <div class="detail">Not enough time to address individual needs</div>
+                </div>
+                <div class="reason">
+                    <strong>C.</strong> Benefits of individual attention at home:
+                    <div class="detail">Parent-teachers can <span class="highlight">monitor progress directly</span></div>
+                    <div class="detail">Immediate assistance when needed</div>
+                    <div class="detail">Extra time for <span class="highlight">sports, hobbies, continued study</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection('reason2')">
+                III. Reason 2 — Independent Learning Opportunities
+                <span class="toggle-icon" id="reason2-icon">▼</span>
+            </div>
+            <div class="content" id="reason2-content">
+                <div class="reason">
+                    <strong>A.</strong> Freedom to pursue interests:
+                    <div class="detail">Follow personal interests and study <span class="highlight">subjects more deeply</span></div>
+                    <div class="detail">Students can <span class="highlight">choose their own topics</span></div>
+                </div>
+                <div class="reason">
+                    <strong>B.</strong> Examples of deeper study:
+                    <div class="detail">• <span class="highlight">Ancient Chinese history</span></div>
+                    <div class="detail">• <span class="highlight">Physics of soccer (football)</span></div>
+                    <div class="detail">• <span class="highlight">Computer animation</span></div>
+                </div>
+                <div class="reason">
+                    <strong>C.</strong> Research methods and skill development:
+                    <div class="detail">Online reading and library visits</div>
+                    <div class="detail">Trips to local museums</div>
+                    <div class="detail">Family vacations as learning experiences</div>
+                    <div class="detail">Strong skills in <span class="highlight">math, science, reading, writing</span></div>
+                </div>
+                <div class="quotation">
+                    <strong>Expert Opinion - Andrew Muller (University Admissions Counselor):</strong><br>
+                    "We like students who are homeschooled because they <span class="highlight">do not wait for others to tell them what to do</span>. They are able to <span class="highlight">think for themselves</span>... Homeschooled young people ask their instructors for help when they need it, but they generally <span class="highlight">take charge of their own learning</span>."
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection('reason3')">
+                IV. Reason 3 — Social Development
+                <span class="toggle-icon" id="reason3-icon">▼</span>
+            </div>
+            <div class="content" id="reason3-content">
+                <div class="personal-example">
+                    <strong>Personal Example:</strong> Friend educated at home until age 18
+                </div>
+                <div class="reason">
+                    <strong>A.</strong> Peer interaction through organized activities:
+                    <div class="detail">Played on <span class="highlight">baseball and basketball teams</span></div>
+                    <div class="detail">Participated in activities with <span class="highlight">other homeschooled students</span></div>
+                    <div class="detail">Made friends their own age</div>
+                </div>
+                <div class="reason">
+                    <strong>B.</strong> Family relationships and maturity development:
+                    <div class="detail">Spent time with <span class="highlight">parents and older relatives</span></div>
+                    <div class="detail">Learned importance of <span class="highlight">strong family relationships</span></div>
+                    <div class="detail">Learned how to <span class="highlight">act maturely</span></div>
+                </div>
+                <div class="reason">
+                    <strong>C.</strong> Community involvement:
+                    <div class="detail"><span class="highlight">Volunteer work</span> at local community center</div>
+                    <div class="detail">Met <span class="highlight">people of all ages</span></div>
+                    <div class="detail">Learned about <span class="highlight">job responsibility</span></div>
+                    <div class="detail">Learned importance of <span class="highlight">helping neighbors</span></div>
+                </div>
+                <div class="reason">
+                    <strong>D.</strong> Result: Friend is now a <span class="highlight">well-balanced individual</span> who knows how to be an adult and still have fun
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection('conclusion')">
+                V. Conclusion
+                <span class="toggle-icon" id="conclusion-icon">▼</span>
+            </div>
+            <div class="content" id="conclusion-content">
+                <div class="sub-point">
+                    <strong>Acknowledge limitations:</strong> Homeschooling is <span class="highlight">not easy</span> and may <span class="highlight">not be for everyone</span>
+                </div>
+                <div class="sub-point">
+                    <strong>Restate benefits:</strong>
+                    <div class="detail">Complete lessons in <span class="highlight">less time</span></div>
+                    <div class="detail">More time to <span class="highlight">pursue interests</span></div>
+                    <div class="detail">Learn to <span class="highlight">ask questions and find answers</span></div>
+                    <div class="detail">Develop <span class="highlight">strong social skills</span></div>
+                    <div class="detail">Become <span class="highlight">intelligent, responsible adults</span></div>
+                </div>
+                <div class="recommendation">
+                    <strong>Call to Action:</strong> Even more parents should <span class="highlight">consider the option of homeschooling</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let expandedSections = 0;
+        const totalSections = 5;
+
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId + '-content');
+            const icon = document.getElementById(sectionId + '-icon');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.textContent = '▼';
+                icon.style.transform = 'rotate(0deg)';
+                expandedSections++;
+            } else {
+                content.classList.add('hidden');
+                icon.textContent = '▶';
+                icon.style.transform = 'rotate(-90deg)';
+                expandedSections--;
+            }
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progressPercent = (expandedSections / totalSections) * 100;
+            document.getElementById('progress-fill').style.width = progressPercent + '%';
+            document.getElementById('progress-text').textContent = expandedSections + '/' + totalSections + ' sections expanded';
+        }
+
+        // Initialize with all sections expanded
+        document.addEventListener('DOMContentLoaded', function() {
+            expandedSections = 5;
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
